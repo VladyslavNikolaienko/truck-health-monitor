@@ -1,5 +1,7 @@
 # Truck Health Monitor
 
+**Українською:** незалежний демонстраційний проєкт на реальних відкритих даних Scania. Показує, як можна визначити пріоритети перевірки вантажівок за обмежених ресурсів. Це не готовий продукт і не підтвердження економії на реальному автопарку. Інтерфейс українською; у калькуляторі початкові 1 000 грн за перевірку — умовний приклад, а не ринкова ціна.
+
 **Independent predictive-maintenance research using real heavy-duty vehicle readouts.**
 
 This browser-based application analyses the official historical test set of the SCANIA Component X Dataset and runs a fitted five-class model on compatible CSV inputs. It requires no paid API, server, or backend. It is not affiliated with Scania or any employer.
