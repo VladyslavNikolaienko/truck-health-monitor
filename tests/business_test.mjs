@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {fleetScenario} from '../assets/business.mjs';
+const prefix=[0,1,1,1,2,2];
+const x=fleetScenario(100,20,50,prefix);
+assert.equal(x.n,1);assert.equal(x.modelYield,20);assert.equal(x.randomYield,8);assert.equal(x.spend,1000);assert.equal(x.modelCost,50);assert.equal(x.randomCost,125);
+assert.equal(fleetScenario(100,101,50,prefix),null);
+assert.equal(fleetScenario(100,20,-1,prefix),null);
+assert.equal(fleetScenario(100,1.5,50,prefix),null);
+assert.equal(fleetScenario(100,20,50,[0,0,0,0,0,0]).modelCost,null);
+assert.equal(fleetScenario(100,100,0,prefix).lift,1);
+console.log('Business scenario checks passed.');

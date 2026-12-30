@@ -13,6 +13,8 @@ The interface starts with a business decision: how many trucks can you inspect, 
 - Fleet-level summary and inspection priorities for 5,045 test vehicles.
 - Vehicle-level history: 198,140 actual observations, all 105 numeric source columns, eight anonymised specifications, and point-in-time model scores.
 - Interactive inspection-capacity simulation using ranking alone (reference labels evaluate, never select). At 20% capacity, the ranking includes 78 of 142 reference events in 1,009 selected vehicles, compared with 28.4 events expected from a random selection of the same size. This is a historical comparison, not a measured operational or financial benefit.
+- Fleet scenario calculator: adjustable fleet size, inspection count and cost assumptions (EUR, USD, UAH or GBP). Observed historical event rates are scaled to the hypothetical inspection count; results are not financial projections, verified savings or real diagnosis counts.
+- Interactive replay of three actual test cases (final alert with a repair, alert without a recorded repair, missed repair). Scores use observations only up to the selected step; the reference label is revealed only after the final step. Cases are intentionally chosen to demonstrate strengths and errors, not estimate performance.
 - Truck-level score history and a local sensitivity view showing how masking anonymous signal families changes the score; this does not establish a physical cause.
 - Transparent model performance, 105-parameter audit, grouped permutation importance and source links.
 - Local CSV inference and downloadable results. No uploads to a server.
@@ -35,7 +37,7 @@ The deployed V1 is a histogram gradient boosting classifier, with 522 point-in-t
 
 V2 explored additional temporal features, alternative models, and ensembles. On a locked internal holdout (4,710 vehicles), V1 refit and the validation-selected ensemble each detected 68 of 116 reference events when selecting the top 707 vehicles; the ensemble did not improve on that baseline. We retain V1 rather than claim a false improvement. See `research/v2-results.json`.
 
-The JavaScript model is an actual inference implementation of the fitted Python model. On all 5,045 official test vehicles, numeric output agreed within 4.44e-16 with saved Python scores, with zero changed priorities. Two real sample CSV vehicles also matched. Run `node tests/verify.mjs` to reproduce.
+The JavaScript model is an actual inference implementation of the fitted Python model. On all 5,045 official test vehicles, numeric output agreed within 4.44e-16 with saved Python scores, with zero changed priorities. Two real sample CSV vehicles also matched. Run `node tests/verify.mjs` to reproduce. Scenario calculations also have independent assertions in `node tests/business_test.mjs`.
 
 **Limitations:** recorded repairs are not necessarily failures; class zero is not proof of health; model outputs are uncalibrated scores, not real-world probabilities. The component and sensor identities are anonymised. The benchmark cost is an abstract penalty, not monetary savings. No external validation or real-world roadworthiness inference. This is research, not an operational safety or maintenance recommendation.
 
