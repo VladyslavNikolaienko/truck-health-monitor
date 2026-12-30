@@ -8,9 +8,12 @@ This browser-based application analyses the official historical test set of the 
 
 ## What it does
 
+The interface starts with a business decision: how many trucks can you inspect, and which should be checked first? Technical research and model details are available separately.
+
 - Fleet-level summary and inspection priorities for 5,045 test vehicles.
 - Vehicle-level history: 198,140 actual observations, all 105 numeric source columns, eight anonymised specifications, and point-in-time model scores.
-- Inspection-capacity simulation using ranking alone (reference labels evaluate, never select).
+- Interactive inspection-capacity simulation using ranking alone (reference labels evaluate, never select). At 20% capacity, the ranking includes 78 of 142 reference events in 1,009 selected vehicles, compared with 28.4 events expected from a random selection of the same size. This is a historical comparison, not a measured operational or financial benefit.
+- Truck-level score history and a local sensitivity view showing how masking anonymous signal families changes the score; this does not establish a physical cause.
 - Transparent model performance, 105-parameter audit, grouped permutation importance and source links.
 - Local CSV inference and downloadable results. No uploads to a server.
 
