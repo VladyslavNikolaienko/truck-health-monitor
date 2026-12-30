@@ -1,8 +1,9 @@
+import os
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 P=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
  page=b.new_page(viewport={'width':1440,'height':920},accept_downloads=True)
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto('http://localhost:8765/');page.wait_for_selector('h1:has-text("Fleet overview")');page.screenshot(path='/tmp/truck-overview.png',full_page=True)

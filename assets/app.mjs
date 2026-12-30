@@ -31,7 +31,7 @@ function vehicles(){main.innerHTML=page('Vehicle explorer','Search, rank and ins
 function draw(canvas,points,{min,max,yLabel='',stroke='#137e7c'}={}){const box=canvas.getBoundingClientRect(),w=box.width,h=box.height,dpr=devicePixelRatio||1;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const c=canvas.getContext('2d');c.scale(dpr,dpr);const valid=points.filter(p=>Number.isFinite(p[1]));if(!valid.length){c.fillStyle='#617882';c.fillText('No valid observations',20,32);return}
  const left=58,right=16,top=14,bottom=38,xx=points.map(p=>p[0]),x0=Math.min(...xx),x1=Math.max(...xx),ys=valid.map(p=>p[1]);let y0=min??Math.min(...ys),y1=max??Math.max(...ys);if(y1===y0){y0-=1;y1+=1}const x=t=>left+(t-x0)/(x1-x0||1)*(w-left-right),y=t=>top+(y1-t)/(y1-y0)*(h-top-bottom);
  c.font='11px system-ui';c.textAlign='right';c.fillStyle='#607782';c.lineWidth=1;
- for(let i=0;i<=4;i++){let v=y0+(y1-y0)*i/4,yv=y(v);c.strokeStyle='#e2e9e9';c.beginPath();c.moveTo(left,yv);c.lineTo(w-right,yv);c.stroke();c.fillText(fmt(v),left-7,yv+3)}
+ for(let i=0;i<=4;i++){let v=y0+(y1-y0)*i/4,yv=y(v);c.strokeStyle='#e2e9e9';c.beginPath();c.moveTo(left,yv);c.lineTo(w-right,yv);c.stroke();c.fillText(Math.abs(v)>=1000000?fmt(v/1000000)+'M':Math.abs(v)>=10000?fmt(v/1000)+'k':fmt(v),left-7,yv+3)}
  c.textAlign='center';for(let i=0;i<=4;i++){const t=x0+(x1-x0)*i/4;c.fillText(fmt(t),x(t),h-19)}c.fillText('Anonymised elapsed time',left+(w-left-right)/2,h-3);
  c.strokeStyle=stroke;c.lineWidth=2;c.beginPath();let open=false;for(const p of points){if(!Number.isFinite(p[1])){open=false;continue}if(!open)c.moveTo(x(p[0]),y(p[1]));else c.lineTo(x(p[0]),y(p[1]));open=true}c.stroke();c.fillStyle=stroke;for(const p of valid){c.beginPath();c.arc(x(p[0]),y(p[1]),2.4,0,Math.PI*2);c.fill()}
 }
