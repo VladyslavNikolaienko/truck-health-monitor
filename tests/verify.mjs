@@ -1,0 +1,7 @@
+import fs from 'node:fs';import zlib from 'node:zlib';import {score,parseUpload} from '../assets/engine.mjs';
+const base=new URL('../data/',import.meta.url),load=x=>JSON.parse(fs.readFileSync(new URL(x,base),'utf8'));
+const meta=load('meta.json'),model=load('model.json'),entries=load('vehicles.json'),map=new Map(),w=meta.parameters.length+1;
+let max=0,mismatch=0,prior=0;
+for(const e of entries){if(!map.has(e[1])){const raw=zlib.gunzipSync(fs.readFileSync(new URL('chunks/'+meta.chunks[e[1]].file,base)));map.set(e[1],new Float32Array(raw.buffer,raw.byteOffset,raw.byteLength/4))}
+const a=map.get(e[1]).subarray(e[2]*w,(e[2]+e[3])*w),s=score(a,e[6],meta,model),d=Math.max(...s.p.map((v,i)=>Math.abs(v-e[7][i])));max=Math.max(max,d);if(d>1e-8)mismatch++;if(s.priority!==e[8])prior++}
+const rep={vehicles:entries.length,maximumAbsoluteScoreError:max,scoreMismatchesAbove1e8:mismatch,priorityMismatches:prior};let uploadMismatch=0;const s=x=>fs.readFileSync(new URL('../samples/'+x,import.meta.url),'utf8');for(const row of parseUpload(s('operational_readouts.csv'),s('specifications.csv'),meta,model)){const e=entries.find(x=>String(x[0])===row.id);if(Math.max(...score(row.data,row.spec,meta,model).p.map((v,i)=>Math.abs(v-e[7][i])))>1e-8)uploadMismatch++}rep.uploadMismatches=uploadMismatch;console.log(rep);fs.writeFileSync(new URL('../research/browser-verification.json',import.meta.url),JSON.stringify(rep,null,2));if(mismatch||prior||uploadMismatch)process.exit(1)
